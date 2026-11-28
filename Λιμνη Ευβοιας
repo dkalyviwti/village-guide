@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="el">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#315b45">
+
+<title>Ο τόπος μας</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #f5f4ed;
+
+  color: #29382e;
+
+}
+
+header {
+
+  background: #315b45;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 38px 18px;
+
+  border-radius: 0 0 25px 25px;
+
+}
+
+header .symbol { font-size: 42px; }
+
+header h1 {
+
+  font-size: 27px;
+
+  margin: 12px 0 8px;
+
+}
+
+header p { margin: 0; }
+
+main {
+
+  padding: 22px 16px;
+
+  max-width: 650px;
+
+  margin: auto;
+
+}
+
+h2 { color: #315b45; }
+
+.intro {
+
+  line-height: 1.6;
+
+  color: #647064;
+
+}
+
+.monument {
+
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 17px;
+
+  margin: 15px 0;
+
+  box-shadow: 0 3px 12px #0000000c;
+
+}
+
+.monument h3 { margin: 0 0 8px; }
+
+.monument p {
+
+  color: #68746a;
+
+  font-size: 14px;
+
+}
+
+button {
+
+  background: #315b45;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 18px;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+}
+
+.detail {
+
+  display: none;
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  margin-top: 20px;
+
+  line-height: 1.6;
+
+}
+
+.detail h2 { margin-top: 0; }
+
+.detail a {
+
+  display: inline-block;
+
+  margin: 8px 0;
+
+  color: #315b45;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 25px;
+
+  color: #718071;
+
+  font-size: 13px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="symbol">🏛️</div>
+
+  <h1>Ο τόπος μας</h1>
+
+  <p>Ένα ταξίδι στην ιστορία και την παράδοση</p>
+
+</header>
+
+<main>
+
+  <h2>Καλώς ήρθατε!</h2>
+
+  <p class="intro">
+
+    Ανακαλύψτε τα μνημεία του χωριού μας,
+
+    γνωρίστε την ιστορία τους και ακούστε
+
+    τις αφηγήσεις που τα συνοδεύουν.
+
+  </p>
+
+  <h2>Ανακαλύψτε τα μνημεία</h2>
+
+  <div id="monuments"></div>
+
+  <div class="detail" id="detail">
+
+    <button onclick="closeDetail()">← Πίσω</button>
+
+    <div id="detailContent"></div>
+
+  </div>
+
+</main>
+
+<footer>
+
+  Ψηφιακός ξεναγός του χωριού μας
+
+</footer>
+
+<script>
+
+const monuments = [
+
+  {
+
+    name: "Μνημείο 1",
+
+    description: "Μια σύντομη παρουσίαση του μνημείου.",
+
+    history: "Εδώ θα προστεθεί η ιστορία και η σημασία του μνημείου.",
+
+    audio: "",
+
+    location: ""
+
+  },
+
+  {
+
+    name: "Μνημείο 2",
+
+    description: "Γνωρίστε ένα ακόμη σημαντικό σημείο του χωριού.",
+
+    history: "Εδώ θα προστεθούν περισσότερες πληροφορίες.",
+
+    audio: "",
+
+    location: ""
+
+  },
+
+  {
+
+    name: "Μνημείο 3",
+
+    description: "Ανακαλύψτε την ιστορία του.",
+
+    history: "Εδώ θα προστεθεί η ιστορική αφήγηση.",
+
+    audio: "",
+
+    location: ""
+
+  }
+
+];
+
+const list = document.getElementById("monuments");
+
+monuments.forEach((item, index) => {
+
+  list.innerHTML += `
+
+    <div class="monument">
+
+      <h3>${item.name}</h3>
+
+      <p>${item.description}</p>
+
+      <button onclick="openDetail(${index})">
+
+        Περισσότερα
+
+      </button>
+
+    </div>
+
+  `;
+
+});
+
+function openDetail(index) {
+
+  const item = monuments[index];
+
+  document.getElementById("detailContent").innerHTML = `
+
+    <h2>${item.name}</h2>
+
+    <p>${item.history}</p>
+
+    ${item.audio ? `
+
+      <h3>🎧 Ακούστε την αφήγηση</h3>
+
+      <audio controls src="${item.audio}"></audio>
+
+    ` : `
+
+      <p>Η ηχογράφηση θα προστεθεί σύντομα.</p>
+
+    `}
+
+    ${item.location ? `
+
+      <h3>📍 Τοποθεσία</h3>
+
+      <a href="${item.location}" target="_blank">
+
+        Δείτε στον χάρτη
+
+      </a>
+
+    ` : `
+
+      <p>Η τοποθεσία θα προστεθεί σύντομα.</p>
+
+    `}
+
+  `;
+
+  document.getElementById("detail").style.display = "block";
+
+  document.getElementById("detail").scrollIntoView({
+
+    behavior: "smooth"
+
+  });
+
+}
+
+function closeDetail() {
+
+  document.getElementById("detail").style.display = "none";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+</script>
+
+</body>
+
+</html>
