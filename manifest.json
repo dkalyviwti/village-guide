@@ -1,0 +1,13 @@
+
+{
+  "name": "Ο τόπος μας - Limni Evias",
+  "short_name": "Limni Evias",
+  "description": "Ψηφιακός ξεναγός της Λίμνης Ευβοίας",
+  "start_url": "/village-guide/",
+  "scope": "/village-guide/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f0e6",
+  "theme_color": "#355c45",
+  "lang": "el"
+}
