@@ -1,343 +1,191 @@
 <!DOCTYPE html>
-
 <html lang="el">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#315b45">
-
-<title>Limni Evias</title>
-<img src="cover.jpg" alt="Λίμνη Ευβοίας" class="cover">
-
-<style>
-
-* { box-sizing: border-box; }
-
-body {
-
-  margin: 0;
-
-  font-family: Arial, sans-serif;
-
-  background: #f5f4ed;
-
-  color: #29382e;
-
-}
-
-header {
-
-  background: #315b45;
-
-  color: white;
-
-  text-align: center;
-
-  padding: 38px 18px;
-
-  border-radius: 0 0 25px 25px;
-
-}
-
-header .symbol { font-size: 42px; }
-
-header h1 {
-
-  font-size: 27px;
-
-  margin: 12px 0 8px;
-
-}
-
-header p { margin: 0; }
-
-main {
-
-  padding: 22px 16px;
-
-  max-width: 650px;
-
-  margin: auto;
-
-}
-
-h2 { color: #315b45; }
-
-.intro {
-
-  line-height: 1.6;
-
-  color: #647064;
-
-}
-
-.monument {
-
-  background: white;
-
-  border-radius: 16px;
-
-  padding: 17px;
-
-  margin: 15px 0;
-
-  box-shadow: 0 3px 12px #0000000c;
-
-}
-
-.monument h3 { margin: 0 0 8px; }
-
-.monument p {
-
-  color: #68746a;
-
-  font-size: 14px;
-
-}
-
-button {
-
-  background: #315b45;
-
-  color: white;
-
-  border: none;
-
-  padding: 12px 18px;
-
-  border-radius: 10px;
-
-  font-size: 15px;
-
-  cursor: pointer;
-
-}
-
-.detail {
-
-  display: none;
-
-  background: white;
-
-  padding: 20px;
-
-  border-radius: 16px;
-
-  margin-top: 20px;
-
-  line-height: 1.6;
-
-}
-
-.detail h2 { margin-top: 0; }
-
-.detail a {
-
-  display: inline-block;
-
-  margin: 8px 0;
-
-  color: #315b45;
-
-}
-
-footer {
-
-  text-align: center;
-
-  padding: 25px;
-
-  color: #718071;
-
-  font-size: 13px;
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#DDF3F5">
+  <meta name="description" content="Ο ψηφιακός ξεναγός της Λίμνης Ευβοίας">
+
+  <title>Ο τόπος μας – Limni Evias</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./CD56585F-A1CD-4E3B-AABF-3889BAFD87D3.png">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #DDF3F5;
+      color: #465B61;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 15px 15px;
+    }
+
+    header h1 {
+      color: #426C78;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #88785F;
+    }
+
+    .hero {
+      margin: 15px;
+      background: #F1E6D2;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px #9BBCC055;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .welcome {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .welcome h2 {
+      color: #527D89;
+      font-size: 23px;
+    }
+
+    .welcome p {
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .install {
+      display: block;
+      margin: 20px auto;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #79B9C9;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .sections {
+      padding: 10px 15px 30px;
+    }
+
+    .sections h2 {
+      text-align: center;
+      color: #527D89;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .item {
+      background: #F1E6D2;
+      padding: 22px 10px;
+      border-radius: 18px;
+      text-align: center;
+      color: #665C4E;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #88785F;
+      font-size: 13px;
+    }
+  </style>
 </head>
 
 <body>
-
-<header>
-
-  <div class="symbol">🏛️</div>
-
-  <h1>Limni Evias</h1>
-
-  <p>Ένα ταξίδι στην ιστορία και την παράδοση</p>
-
-</header>
-
-<main>
-
-  <h2>Καλώς ήρθατε!</h2>
-
-  <p class="intro">
-
-    Ανακαλύψτε τα μνημεία του χωριού μας,
-
-    γνωρίστε την ιστορία τους και ακούστε
-
-    τις αφηγήσεις που τα συνοδεύουν.
-
-  </p>
-
-  <h2>Ανακαλύψτε τα μνημεία</h2>
-
-  <div id="monuments"></div>
-
-  <div class="detail" id="detail">
-
-    <button onclick="closeDetail()">← Πίσω</button>
-
-    <div id="detailContent"></div>
-
-  </div>
-
-</main>
-
-<footer>
-
-  Ψηφιακός ξεναγός του χωριού μας
-
-</footer>
-
-<script>
-
-const monuments = [
-
-  {
-
-    name: "Μνημείο 1",
-
-    description: "Μια σύντομη παρουσίαση του μνημείου.",
-
-    history: "Εδώ θα προστεθεί η ιστορία και η σημασία του μνημείου.",
-
-    audio: "",
-
-    location: ""
-
-  },
-
-  {
-
-    name: "Μνημείο 2",
-
-    description: "Γνωρίστε ένα ακόμη σημαντικό σημείο του χωριού.",
-
-    history: "Εδώ θα προστεθούν περισσότερες πληροφορίες.",
-
-    audio: "",
-
-    location: ""
-
-  },
-
-  {
-
-    name: "Μνημείο 3",
-
-    description: "Ανακαλύψτε την ιστορία του.",
-
-    history: "Εδώ θα προστεθεί η ιστορική αφήγηση.",
-
-    audio: "",
-
-    location: ""
-
-  }
-
-];
-
-const list = document.getElementById("monuments");
-
-monuments.forEach((item, index) => {
-
-  list.innerHTML += `
-
-    <div class="monument">
-
-      <h3>${item.name}</h3>
-
-      <p>${item.description}</p>
-
-      <button onclick="openDetail(${index})">
-
-        Περισσότερα
-
-      </button>
-
-    </div>
-
-  `;
-
-});
-
-function openDetail(index) {
-
-  const item = monuments[index];
-
-  document.getElementById("detailContent").innerHTML = `
-
-    <h2>${item.name}</h2>
-
-    <p>${item.history}</p>
-
-    ${item.audio ? `
-
-      <h3>🎧 Ακούστε την αφήγηση</h3>
-
-      <audio controls src="${item.audio}"></audio>
-
-    ` : `
-
-      <p>Η ηχογράφηση θα προστεθεί σύντομα.</p>
-
-    `}
-
-    ${item.location ? `
-
-      <h3>📍 Τοποθεσία</h3>
-
-      <a href="${item.location}" target="_blank">
-
-        Δείτε στον χάρτη
-
-      </a>
-
-    ` : `
-
-      <p>Η τοποθεσία θα προστεθεί σύντομα.</p>
-
-    `}
-
-  `;
-
-  document.getElementById("detail").style.display = "block";
-
-  document.getElementById("detail").scrollIntoView({
-
-    behavior: "smooth"
-
-  });
-
-}
-
-function closeDetail() {
-
-  document.getElementById("detail").style.display = "none";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-</script>
-
+  <header>
+    <h1>Ο τόπος μας</h1>
+    <p>Καλώς ήρθες στη Λίμνη Ευβοίας!</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./cover.jpg" alt="Η όμορφη Λίμνη Ευβοίας">
+
+      <div class="welcome">
+        <h2>Ανακάλυψε τη Λίμνη!</h2>
+
+        <p>
+          Ένα ταξίδι στην ιστορία, την παράδοση
+          και τις ομορφιές του τόπου μας.
+          Γνώρισε τα μνημεία, τις ιστορίες
+          και τα ξεχωριστά σημεία της Λίμνης
+          μέσα από τον ψηφιακό μας ξεναγό.
+        </p>
+
+        <button class="install" id="installButton">
+          Κατέβασε την εφαρμογή
+        </button>
+      </div>
+    </section>
+
+    <section class="sections">
+      <h2>Εξερεύνησε τον τόπο μας</h2>
+
+      <div class="menu">
+        <div class="item">🏛️ Μνημεία</div>
+        <div class="item">🗿 Αγάλματα</div>
+        <div class="item">📖 Ιστορίες</div>
+        <div class="item">🎧 Ηχητικές ξεναγήσεις</div>
+        <div class="item">📸 Φωτογραφίες</div>
+        <div class="item">📍 Χάρτης</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Ο τόπος μας – Limni Evias
+    <br>
+    Με αγάπη για τον τόπο μας 💙
+  </footer>
+
+  <script>
+    let deferredPrompt;
+
+    const installButton = document.getElementById("installButton");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("Για να εγκαταστήσεις την εφαρμογή στο iPhone, πάτησε Κοινή χρήση στο Safari και μετά Προσθήκη στην οθόνη Αφετηρίας.");
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
 </body>
-
 </html>
