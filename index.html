@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="el">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#DDF3F5">
-  <meta name="description" content="Ο ψηφιακός ξεναγός της Λίμνης Ευβοίας">
+  <meta name="description" content="Ψηφιακός ξεναγός της Λίμνης Ευβοίας">
 
   <title>Ο τόπος μας – Limni Evias</title>
 
@@ -65,20 +66,38 @@
 
     .welcome p {
       line-height: 1.7;
-      font-size: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .install {
       display: block;
-      margin: 20px auto;
-      padding: 15px 25px;
+      width: 100%;
+      margin: 15px auto;
+      padding: 16px 12px;
       border: none;
       border-radius: 30px;
       background: #79B9C9;
       color: white;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .help-button {
+      display: block;
+      width: 100%;
+      margin: 12px auto;
+      padding: 15px 10px;
+      border: 2px solid #CBB58F;
+      border-radius: 30px;
+      background: #FFFFFF;
+      color: #665C4E;
       font-size: 16px;
       font-weight: bold;
-      cursor: pointer;
     }
 
     .sections {
@@ -111,10 +130,145 @@
       color: #88785F;
       font-size: 13px;
     }
+
+    /* Οδηγός εγκατάστασης */
+
+    .guide {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #DDF3F5;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .guide.open {
+      display: block;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .guide-header h2 {
+      color: #426C78;
+      font-size: 23px;
+    }
+
+    .close-guide {
+      border: none;
+      background: #F1E6D2;
+      color: #665C4E;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 23px;
+    }
+
+    .guide-content {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .guide-intro {
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .device-tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .device-tab {
+      flex: 1;
+      padding: 14px 5px;
+      border: 2px solid #CBB58F;
+      border-radius: 15px;
+      background: #F1E6D2;
+      color: #665C4E;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .device-tab.active {
+      background: #79B9C9;
+      border-color: #79B9C9;
+      color: white;
+    }
+
+    .instruction {
+      background: #FFFFFF;
+      padding: 20px;
+      margin: 14px 0;
+      border-radius: 18px;
+      box-shadow: 0 3px 10px #9BBCC033;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #79B9C9;
+      color: white;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .instruction h3 {
+      color: #527D89;
+      margin-top: 12px;
+    }
+
+    .illustration {
+      background: #F1E6D2;
+      border: 2px solid #E1D2B9;
+      border-radius: 15px;
+      padding: 18px;
+      margin-top: 12px;
+      text-align: center;
+      color: #665C4E;
+    }
+
+    .illustration .symbol {
+      font-size: 42px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .instruction p {
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .guide-note {
+      background: #F1E6D2;
+      border-radius: 15px;
+      padding: 16px;
+      line-height: 1.7;
+      margin: 20px 0;
+    }
+
+    .guide-bottom {
+      text-align: center;
+      padding: 15px;
+      color: #665C4E;
+    }
   </style>
 </head>
 
 <body>
+
   <header>
     <h1>Ο τόπος μας</h1>
     <p>Καλώς ήρθες στη Λίμνη Ευβοίας!</p>
@@ -122,9 +276,12 @@
 
   <main>
     <section class="hero">
-      <img src="./cover.jpg" alt="Η όμορφη Λίμνη Ευβοίας">
+
+      <img src="./cover.jpg"
+           alt="Η όμορφη Λίμνη Ευβοίας">
 
       <div class="welcome">
+
         <h2>Ανακάλυψε τη Λίμνη!</h2>
 
         <p>
@@ -138,10 +295,16 @@
         <button class="install" id="installButton">
           Κατέβασε την εφαρμογή
         </button>
+
+        <button class="help-button" id="helpButton">
+          ❓ Πώς εγκαθιστώ την εφαρμογή;
+        </button>
+
       </div>
     </section>
 
     <section class="sections">
+
       <h2>Εξερεύνησε τον τόπο μας</h2>
 
       <div class="menu">
@@ -152,6 +315,7 @@
         <div class="item">📸 Φωτογραφίες</div>
         <div class="item">📍 Χάρτης</div>
       </div>
+
     </section>
   </main>
 
@@ -161,31 +325,337 @@
     Με αγάπη για τον τόπο μας 💙
   </footer>
 
-  <script>
-    let deferredPrompt;
 
-    const installButton = document.getElementById("installButton");
+  <!-- ΟΔΗΓΟΣ ΕΓΚΑΤΑΣΤΑΣΗΣ -->
+
+  <section class="guide" id="guide">
+
+    <div class="guide-header">
+      <h2>Οδηγός εγκατάστασης</h2>
+
+      <button class="close-guide"
+              id="closeGuide"
+              aria-label="Κλείσιμο">
+        ×
+      </button>
+    </div>
+
+    <div class="guide-content">
+
+      <p class="guide-intro">
+        Ακολούθησε τα απλά βήματα για να
+        εγκαταστήσεις την εφαρμογή στο κινητό σου.
+      </p>
+
+      <div class="device-tabs">
+
+        <button class="device-tab active"
+                id="iphoneTab">
+          🍎 iPhone
+        </button>
+
+        <button class="device-tab"
+                id="androidTab">
+          📱 Android
+        </button>
+
+      </div>
+
+
+      <!-- ΟΔΗΓΙΕΣ IPHONE -->
+
+      <div id="iphoneInstructions">
+
+        <div class="instruction">
+
+          <span class="step-number">1</span>
+
+          <h3>Άνοιξε το Safari</h3>
+
+          <p>
+            Μπες στην ιστοσελίδα της εφαρμογής
+            χρησιμοποιώντας το Safari.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">🧭</span>
+            Άνοιξε το Safari στο iPhone σου.
+          </div>
+
+        </div>
+
+        <div class="instruction">
+
+          <span class="step-number">2</span>
+
+          <h3>Πάτησε Κοινή χρήση</h3>
+
+          <p>
+            Πάτησε το τετραγωνάκι με το βελάκι
+            που βρίσκεται στο μενού του Safari.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">⬆️</span>
+            Κουμπί Κοινή χρήση.
+          </div>
+
+        </div>
+
+        <div class="instruction">
+
+          <span class="step-number">3</span>
+
+          <h3>Προσθήκη στην οθόνη Αφετηρίας</h3>
+
+          <p>
+            Βρες την επιλογή «Προσθήκη στην
+            οθόνη Αφετηρίας» και πάτησέ την.
+            Αν δεν εμφανίζεται, αναζήτησέ την
+            στις επιλογές του μενού.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">➕</span>
+            Προσθήκη στην οθόνη Αφετηρίας.
+          </div>
+
+        </div>
+
+        <div class="instruction">
+
+          <span class="step-number">4</span>
+
+          <h3>Ολοκλήρωση</h3>
+
+          <p>
+            Πάτησε «Προσθήκη» επάνω δεξιά.
+            Το εικονίδιο της εφαρμογής θα εμφανιστεί
+            στην αρχική οθόνη του κινητού σου.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">💙</span>
+            Η εφαρμογή είναι έτοιμη!
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ΟΔΗΓΙΕΣ ANDROID -->
+
+      <div id="androidInstructions" hidden>
+
+        <div class="instruction">
+
+          <span class="step-number">1</span>
+
+          <h3>Άνοιξε το Chrome</h3>
+
+          <p>
+            Μπες στην ιστοσελίδα της εφαρμογής
+            χρησιμοποιώντας το Google Chrome.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">🌐</span>
+            Άνοιξε το Google Chrome.
+          </div>
+
+        </div>
+
+        <div class="instruction">
+
+          <span class="step-number">2</span>
+
+          <h3>Πάτησε τις τρεις τελείες</h3>
+
+          <p>
+            Βρες τις τρεις τελείες στο μενού
+            του Chrome και πάτησέ τες.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">⋮</span>
+            Μενού Chrome.
+          </div>
+
+        </div>
+
+        <div class="instruction">
+
+          <span class="step-number">3</span>
+
+          <h3>Εγκατάσταση εφαρμογής</h3>
+
+          <p>
+            Επίλεξε «Εγκατάσταση εφαρμογής»
+            ή «Προσθήκη στην αρχική οθόνη»,
+            ανάλογα με τη συσκευή σου.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">📲</span>
+            Εγκατάσταση εφαρμογής.
+          </div>
+
+        </div>
+
+        <div class="instruction">
+
+          <span class="step-number">4</span>
+
+          <h3>Ολοκλήρωση</h3>
+
+          <p>
+            Επιβεβαίωσε την εγκατάσταση.
+            Το εικονίδιο της εφαρμογής θα εμφανιστεί
+            στην αρχική οθόνη σου.
+          </p>
+
+          <div class="illustration">
+            <span class="symbol">💙</span>
+            Η εφαρμογή είναι έτοιμη!
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="guide-note">
+        <strong>Χρειάζεσαι βοήθεια;</strong>
+        <br>
+        Αν δυσκολεύεσαι, ζήτησε από κάποιον
+        δικό σου να σε βοηθήσει με τα παραπάνω βήματα.
+      </div>
+
+      <div class="guide-bottom">
+        Ο τόπος μας – Limni Evias 💙
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <script>
+
+    let deferredPrompt = null;
+
+    const installButton =
+      document.getElementById("installButton");
+
+    const helpButton =
+      document.getElementById("helpButton");
+
+    const guide =
+      document.getElementById("guide");
+
+    const closeGuide =
+      document.getElementById("closeGuide");
+
+    const iphoneTab =
+      document.getElementById("iphoneTab");
+
+    const androidTab =
+      document.getElementById("androidTab");
+
+    const iphoneInstructions =
+      document.getElementById("iphoneInstructions");
+
+    const androidInstructions =
+      document.getElementById("androidInstructions");
+
+
+    // Εμφάνιση οδηγού
+
+    helpButton.addEventListener("click", () => {
+      guide.classList.add("open");
+      guide.scrollTop = 0;
+    });
+
+
+    // Κλείσιμο οδηγού
+
+    closeGuide.addEventListener("click", () => {
+      guide.classList.remove("open");
+    });
+
+
+    // Οδηγίες iPhone
+
+    iphoneTab.addEventListener("click", () => {
+
+      iphoneInstructions.hidden = false;
+      androidInstructions.hidden = true;
+
+      iphoneTab.classList.add("active");
+      androidTab.classList.remove("active");
+
+    });
+
+
+    // Οδηγίες Android
+
+    androidTab.addEventListener("click", () => {
+
+      iphoneInstructions.hidden = true;
+      androidInstructions.hidden = false;
+
+      androidTab.classList.add("active");
+      iphoneTab.classList.remove("active");
+
+    });
+
+
+    // Εγκατάσταση εφαρμογής Android
 
     window.addEventListener("beforeinstallprompt", (event) => {
+
       event.preventDefault();
       deferredPrompt = event;
+
     });
+
 
     installButton.addEventListener("click", async () => {
+
       if (deferredPrompt) {
+
         deferredPrompt.prompt();
+
         await deferredPrompt.userChoice;
+
         deferredPrompt = null;
+
       } else {
-        alert("Για να εγκαταστήσεις την εφαρμογή στο iPhone, πάτησε Κοινή χρήση στο Safari και μετά Προσθήκη στην οθόνη Αφετηρίας.");
+
+        guide.classList.add("open");
+        guide.scrollTop = 0;
+
       }
+
     });
 
+
+    // Σύνδεση Service Worker
+
     if ("serviceWorker" in navigator) {
+
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js");
+
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch((error) => {
+            console.error("Service Worker error:", error);
+          });
+
       });
+
     }
+
   </script>
+
 </body>
 </html>
