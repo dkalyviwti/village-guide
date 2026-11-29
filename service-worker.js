@@ -1,11 +1,12 @@
 
-const CACHE_NAME = "limni-evias-v1";
+const CACHE_NAME = "limni-evias-v2";
 
 const FILES_TO_CACHE = [
   "/village-guide/",
   "/village-guide/index.html",
   "/village-guide/cover.jpg",
-  "/village-guide/manifest.json"
+  "/village-guide/manifest.json",
+  "/village-guide/CD56585F-A1CD-4E3B-AABF-3889BAFD87D3.png"
 ];
 
 self.addEventListener("install", (event) => {
