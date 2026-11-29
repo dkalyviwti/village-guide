@@ -9,5 +9,13 @@
   "orientation": "portrait",
   "background_color": "#f5f0e6",
   "theme_color": "#355c45",
-  "lang": "el"
+  "lang": "el",
+  "icons": [
+    {
+      "src": "/village-guide/CD56585F-A1CD-4E3B-AABF-3889BAFD87D3.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
